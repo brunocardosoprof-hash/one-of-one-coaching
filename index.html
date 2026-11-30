@@ -575,11 +575,12 @@ footer p{margin:6px 0}
   </div>
 </div>
 
-<div class="cookie" id="cookie"><p>Ce site n'utilise pas de cookies publicitaires. Il garde seulement ton choix en mémoire dans ton navigateur. En savoir plus : <a href="confidentialite.html">politique de confidentialité</a>.</p><button class="cb" id="cNo">Refuser</button><button class="cb y" id="cYes">Accepter</button></div>
+<div class="cookie" id="cookie"><p>Ce site utilise le pixel Meta pour mesurer l'efficacité de nos publicités. Tu peux le refuser. En savoir plus : <a href="confidentialite.html">politique de confidentialité</a>.</p><button class="cb" id="cNo">Refuser</button><button class="cb y" id="cYes">Accepter</button></div>
 
 <div class="sbar" id="sbar"><small><b>Appel gratuit</b>Plus que 4 places en décembre</small><a href="#apply">Réserver →</a></div>
 <script>
 {
+function loadPixel(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','226036712586642');fbq('track','PageView');}
 const CAL='https://calendly.com/bc-trainer/appel-de-selection-coaching';
 const IG='https://www.instagram.com/nutritionybruno/';
 /* Transformations : ajoute une ligne par client (photos dans img/) */
@@ -632,9 +633,10 @@ function render(){
   const f=stage.querySelector('input');if(f)setTimeout(()=>f.focus(),60);
 }
 function done(){
+  if(window.fbq)fbq('track','Lead');
   $('nav').style.display='none';$('stepl').textContent='C\'est presque fini';
   const u=CAL+'?name='+encodeURIComponent(d.prenom+' '+d.nomf)+'&email='+encodeURIComponent(d.email)+'&a1='+encodeURIComponent(`Âge: ${d.age} | Métier: ${d.metier} | Objectif: ${d.objectif} | Blocage: ${d.blocage} | Tél: ${d.tel}`);
-  stage.innerHTML=`<label class="q">Merci ${d.prenom} ! 🙌</label><p class="t">Dernière étape : choisis le créneau de ton appel gratuit. Tes informations sont déjà remplies.</p><a class="btn" href="${u}" target="_blank" rel="noopener">→ Vers le calendrier</a>`;
+  stage.innerHTML=`<label class="q">Merci ${d.prenom} ! 🙌</label><p class="t">Dernière étape : choisis le créneau de ton appel gratuit. Tes informations sont déjà remplies.</p><a class="btn" href="${u}" target="_blank" rel="noopener" onclick="window.fbq&&fbq('track','Schedule')">→ Vers le calendrier</a>`;
 }
 function reject(){$('nav').style.display='none';stage.innerHTML=`<label class="q">Merci pour ton intérêt !</label><p class="t">Le coaching 1:1 est réservé aux personnes de 21 ans et plus. Tes données n'ont pas été enregistrées. Retrouve plein de conseils gratuits sur mon Instagram.</p><a class="btn" href="${IG}">@nutritionybruno</a>`;}
 $('f').addEventListener('submit',e=>{
@@ -664,8 +666,9 @@ const cnt=el=>{const n=+el.dataset.n,p=el.dataset.p||'',sf=el.dataset.s||'';let 
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');en.target.querySelectorAll('[data-n]').forEach(cnt);io.unobserve(en.target)}}),{threshold:.15});rvEls.forEach(e=>io.observe(e))}else rvEls.forEach(e=>e.classList.add('on'));
 let seen=null;try{seen=localStorage.getItem('ooo-cookie')}catch(e){}
 if(!seen)$('cookie').classList.add('show');
+if(seen!=='no')loadPixel();
 const ck=v=>{try{localStorage.setItem('ooo-cookie',v)}catch(e){}$('cookie').classList.remove('show')};
-$('cYes').onclick=()=>ck('yes');$('cNo').onclick=()=>ck('no');
+$('cYes').onclick=()=>{ck('yes');loadPixel()};$('cNo').onclick=()=>ck('no');
 }
 
 (function(){var b=document.getElementById('sbar'),h=document.querySelector('.hero .btn'),f=document.querySelector('.final');
