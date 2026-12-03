@@ -575,7 +575,7 @@ footer p{margin:6px 0}
   </div>
 </div>
 
-<div class="cookie" id="cookie"><p>Avec ton accord, ce site utilise le pixel Meta pour mesurer l'efficacité de nos publicités. Il ne se charge que si tu acceptes. En savoir plus : <a href="confidentialite.html">politique de confidentialité</a>.</p><button class="cb" id="cNo">Refuser</button><button class="cb y" id="cYes">Accepter</button></div>
+<div class="cookie" id="cookie"><p>Ce site utilise le pixel Meta pour mesurer l'efficacité de nos publicités. Tu peux le refuser à tout moment. En savoir plus : <a href="confidentialite.html">politique de confidentialité</a>.</p><button class="cb" id="cNo">Refuser</button><button class="cb y" id="cYes">OK</button></div>
 
 <div class="sbar" id="sbar"><small><b>Appel gratuit</b>Plus que 4 places pour janvier</small><a href="#apply">Réserver →</a></div>
 <script>
@@ -668,9 +668,9 @@ const cnt=el=>{const n=+el.dataset.n,p=el.dataset.p||'',sf=el.dataset.s||'';let 
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('on');en.target.querySelectorAll('[data-n]').forEach(cnt);io.unobserve(en.target)}}),{threshold:.15});rvEls.forEach(e=>io.observe(e))}else rvEls.forEach(e=>e.classList.add('on'));
 let seen=null;try{seen=localStorage.getItem('ooo-cookie')}catch(e){}
 if(!seen)$('cookie').classList.add('show');
-if(seen==='yes')loadPixel();
+if(seen!=='no')loadPixel();
 const ck=v=>{try{localStorage.setItem('ooo-cookie',v)}catch(e){}$('cookie').classList.remove('show')};
-$('cYes').onclick=()=>{ck('yes');loadPixel()};$('cNo').onclick=()=>ck('no');
+$('cYes').onclick=()=>{ck('yes');loadPixel()};$('cNo').onclick=()=>{ck('no');try{if(window.fbq)fbq('consent','revoke')}catch(e){}};
 }
 
 (function(){var b=document.getElementById('sbar'),h=document.querySelector('.hero .btn'),f=document.querySelector('.final');
